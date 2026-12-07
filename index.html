@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Jeevananthan K — Computer Science undergraduate at CEG, Anna University and full-stack developer.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;">
+  <title>Jeevananthan K | Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Jeevananthan K Home">
+        <span class="brand-monogram" aria-hidden="true">JK</span>
+        <span class="brand-name">Jeevananthan K</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link active">About</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="Switch to light theme"
+          title="Toggle theme"
+        >
+          <span id="theme-icon" aria-hidden="true">☀</span>
+        </button>
+
+        <button
+          type="button"
+          id="menu-toggle"
+          class="icon-btn menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero / Personal Details -->
+    <section id="about" class="section hero">
+      <div class="container">
+        <div class="hero-content">
+          <p class="eyebrow">B.E. Computer Science &amp; Engineering · Batch of 2028</p>
+          <h1>Jeevananthan K</h1>
+          <p class="hero-subtitle">
+            Undergraduate at <strong>College of Engineering, Guindy (Anna University)</strong> &amp; Full-Stack Developer.
+          </p>
+          <p class="hero-bio">
+            Driven by curiosity and a passion for building real, functional software, I bring together strong academic
+            foundations with hands-on full-stack development experience across React, Node.js, Express, and SQL/NoSQL
+            databases.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-secondary">Contact Me</a>
+          </div>
+
+          <dl class="quick-facts" aria-label="Personal Overview">
+            <div class="fact-card">
+              <dt>Institution</dt>
+              <dd>CEG, Anna University</dd>
+            </div>
+            <div class="fact-card">
+              <dt>Overall CGPA (4 Sems)</dt>
+              <dd id="hero-cgpa">9.82 / 10</dd>
+            </div>
+            <div class="fact-card">
+              <dt>Location</dt>
+              <dd>Chennai, India</dd>
+            </div>
+            <div class="fact-card">
+              <dt>Languages</dt>
+              <dd>English · Tamil · Hindi</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Semester GPA -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Education &amp; Academic Record</h2>
+          <p class="section-desc">Academic qualifications and semester-wise performance up to the 4th semester.</p>
+        </div>
+
+        <div class="edu-grid">
+          <div class="card edu-card">
+            <div class="card-top">
+              <span class="badge">2024 – 2028 (Expected)</span>
+              <span class="score-pill">CGPA: 9.82</span>
+            </div>
+            <h3>B.E. in Computer Science and Engineering</h3>
+            <p class="muted">College of Engineering, Guindy (Anna University)</p>
+          </div>
+
+          <div class="card edu-card">
+            <div class="card-top">
+              <span class="badge">2024</span>
+              <span class="score-pill">96.67%</span>
+            </div>
+            <h3>Higher Secondary Education (12th Standard)</h3>
+            <p class="muted">Sai Matriculation Higher Secondary School, Madipakkam</p>
+          </div>
+
+          <div class="card edu-card">
+            <div class="card-top">
+              <span class="badge">2022</span>
+              <span class="score-pill">97.8%</span>
+            </div>
+            <h3>Secondary Education (10th Standard)</h3>
+            <p class="muted">Sai Matriculation Higher Secondary School, Madipakkam</p>
+          </div>
+        </div>
+
+        <div class="card gpa-panel">
+          <div class="gpa-header">
+            <div>
+              <h3>Semester-wise GPA &amp; Cumulative CGPA</h3>
+              <p class="muted small">Click any semester or switch views to inspect semester GPA and overall CGPA.</p>
+            </div>
+            <div class="segmented" role="group" aria-label="GPA display mode">
+              <button type="button" class="seg-btn active" data-gpa-view="chart" aria-pressed="true">Chart</button>
+              <button type="button" class="seg-btn" data-gpa-view="table" aria-pressed="false">Table</button>
+            </div>
+          </div>
+
+          <div id="gpa-chart-view" class="gpa-bars" aria-label="Semester GPA bar chart"></div>
+
+          <div id="gpa-table-view" class="table-wrap hidden">
+            <table class="gpa-table">
+              <thead>
+                <tr>
+                  <th scope="col">Semester</th>
+                  <th scope="col">GPA</th>
+                  <th scope="col">Cumulative CGPA</th>
+                </tr>
+              </thead>
+              <tbody id="gpa-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="gpa-summary" id="gpa-summary" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience, Club Roles & Volunteering -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Experience &amp; Leadership</h2>
+          <p class="section-desc">Internships, technical club involvement, and community volunteering.</p>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <h3 class="sub-heading">Internship Experience</h3>
+            <div class="stack">
+              <article class="card">
+                <div class="card-top">
+                  <span class="badge">May 2026 – Present</span>
+                  <span class="muted small">On-Campus</span>
+                </div>
+                <h4>Department Intern – Project Review System</h4>
+                <p class="org">CSE Department, College of Engineering, Guindy</p>
+                <ul class="bullet-list">
+                  <li>Designed review scheduling, team formation, guide request, and panel allocation workflows for final-year academic project coordination.</li>
+                  <li>Implemented attendance tracking, marks submission, and document generation secured with JWT authentication and role-based access control.</li>
+                </ul>
+                <div class="tag-row">
+                  <span class="tag">React</span>
+                  <span class="tag">Node.js</span>
+                  <span class="tag">Express</span>
+                  <span class="tag">MongoDB</span>
+                </div>
+              </article>
+
+              <article class="card">
+                <div class="card-top">
+                  <span class="badge">November 2025</span>
+                  <span class="muted small">Online</span>
+                </div>
+                <h4>Web Development Intern</h4>
+                <p class="org">Oasis Infobyte</p>
+                <ul class="bullet-list">
+                  <li>Built responsive web interfaces including a calculator, tribute page, to-do web app, and login authentication page.</li>
+                  <li>Strengthened core frontend fundamentals and project structuring using HTML, CSS, and JavaScript.</li>
+                </ul>
+                <div class="tag-row">
+                  <span class="tag">HTML5</span>
+                  <span class="tag">CSS3</span>
+                  <span class="tag">JavaScript</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="sub-heading">Club Roles &amp; Volunteering</h3>
+            <div class="stack">
+              <article class="card">
+                <div class="card-top">
+                  <span class="badge">2024 – Present</span>
+                  <span class="muted small">Volunteering</span>
+                </div>
+                <h4>NSS Coordinator</h4>
+                <p class="org">National Service Scheme (CEG)</p>
+                <ul class="bullet-list">
+                  <li>Coordinated NSS activities and encouraged active student participation in community service initiatives.</li>
+                </ul>
+              </article>
+
+              <article class="card">
+                <div class="card-top">
+                  <span class="badge">Jan 2026 – Present</span>
+                  <span class="muted small">Club Activity</span>
+                </div>
+                <h4>Member</h4>
+                <p class="org">CEG Tech Forum (CTF)</p>
+                <ul class="bullet-list">
+                  <li>Assisted in organizing technical events by mobilizing students and promoting collaborative learning opportunities.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header row-between">
+          <div>
+            <h2>Projects</h2>
+            <p class="section-desc">Selected full-stack and frontend applications built and deployed.</p>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter projects by technology">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="react">React.js</button>
+            <button type="button" class="filter-btn" data-filter="node">Node.js</button>
+            <button type="button" class="filter-btn" data-filter="js">JavaScript</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <article class="card project-card" data-tech="react node js">
+            <div class="card-top">
+              <h3>Loop Share</h3>
+              <a
+                href="https://loopshare.jeevananthan.me"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ext-link"
+              >Live Demo ↗</a>
+            </div>
+            <p class="muted small">Study Material Platform</p>
+            <p class="card-body">
+              Full-stack study materials hub where students create profiles to upload, view, rate, and comment on resources. Built RESTful APIs with Express.js and MongoDB, integrating Firebase Auth and Cloudinary for secure access and file storage.
+            </p>
+            <div class="tag-row">
+              <span class="tag">React.js</span>
+              <span class="tag">Vite</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Express.js</span>
+              <span class="tag">MongoDB</span>
+              <span class="tag">Firebase</span>
+              <span class="tag">Cloudinary</span>
+            </div>
+          </article>
+
+          <article class="card project-card" data-tech="node js">
+            <div class="card-top">
+              <h3>Quizzard</h3>
+              <a
+                href="https://quizard.jeevananthan.me"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ext-link"
+              >Live Demo ↗</a>
+            </div>
+            <p class="muted small">Quiz Management Platform</p>
+            <p class="card-body">
+              Full-stack quiz platform enabling users to create, edit, publish, and attempt interactive quizzes through a responsive UI with real-time scoring, ratings, search, filtering, validation, and submission tracking.
+            </p>
+            <div class="tag-row">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Express.js</span>
+            </div>
+          </article>
+
+          <article class="card project-card" data-tech="react js">
+            <div class="card-top">
+              <h3>ServeList</h3>
+              <a
+                href="https://servelist.jeevananthan.me"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ext-link"
+              >Live Demo ↗</a>
+            </div>
+            <p class="muted small">Group Food Order &amp; Bill Splitter</p>
+            <p class="card-body">
+              Responsive web application streamlining group food ordering by managing items, quantities, and pricing, with automated bill calculation, expense splitting, and persistent local storage.
+            </p>
+            <div class="tag-row">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">React.js</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Certifications -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Technical Skills &amp; Certifications</h2>
+          <p class="section-desc">Core technologies, CS fundamentals, and NPTEL coursework.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <h3>Technical Skills</h3>
+            <div class="skill-groups">
+              <div class="skill-group">
+                <h4>Languages</h4>
+                <div class="tag-row">
+                  <span class="tag">C</span>
+                  <span class="tag">C++</span>
+                  <span class="tag">Java</span>
+                  <span class="tag">JavaScript</span>
+                </div>
+              </div>
+              <div class="skill-group">
+                <h4>Full Stack</h4>
+                <div class="tag-row">
+                  <span class="tag">HTML5</span>
+                  <span class="tag">CSS3</span>
+                  <span class="tag">React.js</span>
+                  <span class="tag">Node.js</span>
+                  <span class="tag">Express.js</span>
+                </div>
+              </div>
+              <div class="skill-group">
+                <h4>Databases</h4>
+                <div class="tag-row">
+                  <span class="tag">Oracle SQL</span>
+                  <span class="tag">MySQL</span>
+                  <span class="tag">MongoDB</span>
+                </div>
+              </div>
+              <div class="skill-group">
+                <h4>Tools &amp; Core CS</h4>
+                <div class="tag-row">
+                  <span class="tag">Git</span>
+                  <span class="tag">GitHub</span>
+                  <span class="tag">Data Structures</span>
+                  <span class="tag">Algorithms</span>
+                  <span class="tag">OOPS</span>
+                  <span class="tag">DBMS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Certifications (NPTEL)</h3>
+            <div class="stack compact-stack">
+              <div class="cert-item">
+                <div>
+                  <h4>Data Science for Engineers</h4>
+                  <p class="muted small">Issued by NPTEL</p>
+                </div>
+                <span class="badge">Completed</span>
+              </div>
+              <div class="cert-item">
+                <div>
+                  <h4>Python for Data Science</h4>
+                  <p class="muted small">Issued by NPTEL</p>
+                </div>
+                <span class="badge">Completed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Privacy -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Contact</h2>
+          <p class="section-desc">Reach out via email, developer profiles, or the message form below.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="stack">
+            <div class="card">
+              <h3>Direct Links</h3>
+              <ul class="contact-list">
+                <li>
+                  <span class="muted small">Email</span>
+                  <div class="email-row">
+                    <a href="mailto:jeevananthan8507@gmail.com" id="email-link">jeevananthan8507@gmail.com</a>
+                    <button type="button" id="copy-email-btn" class="btn-mini">Copy</button>
+                  </div>
+                </li>
+                <li>
+                  <span class="muted small">GitHub</span>
+                  <a href="https://github.com/jeeva8525" target="_blank" rel="noopener noreferrer">github.com/jeeva8525 ↗</a>
+                </li>
+                <li>
+                  <span class="muted small">LinkedIn</span>
+                  <a href="https://linkedin.com/in/jeevananthan8525" target="_blank" rel="noopener noreferrer">linkedin.com/in/jeevananthan8525 ↗</a>
+                </li>
+              </ul>
+            </div>
+
+            <aside class="card privacy-card" aria-label="Privacy and Security Notice">
+              <h3>Privacy &amp; Security</h3>
+              <ul class="bullet-list small">
+                <li><strong>Data Minimization:</strong> Phone number, residential address, date of birth, register numbers, and raw marksheet scans are intentionally omitted.</li>
+                <li><strong>Safe Client-Side Handling:</strong> Form inputs are validated and rendered strictly via safe DOM text nodes (no <code>innerHTML</code> injection) and are never stored or sent to third-party trackers.</li>
+                <li><strong>Link &amp; Policy Protection:</strong> External links enforce <code>rel="noopener noreferrer"</code> alongside a strict Content Security Policy.</li>
+              </ul>
+            </aside>
+          </div>
+
+          <form id="contact-form" class="card form-card" novalidate>
+            <h3>Send a Message</h3>
+            <div class="field">
+              <label for="sender-name">Name</label>
+              <input id="sender-name" name="name" type="text" required maxlength="80" autocomplete="name" placeholder="Your name">
+            </div>
+            <div class="field">
+              <label for="sender-email">Email</label>
+              <input id="sender-email" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@example.com">
+            </div>
+            <div class="field">
+              <label for="sender-message">Message</label>
+              <textarea id="sender-message" name="message" rows="4" required maxlength="600" placeholder="Write your message..."></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Validate &amp; Preview</button>
+              <button type="reset" class="btn btn-secondary">Clear</button>
+            </div>
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Jeevananthan K · Built with semantic HTML, CSS &amp; JavaScript</p>
+      <a href="#top" class="back-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+
